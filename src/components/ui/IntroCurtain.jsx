@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import Logo from '../layout/Logo'
 
 const seen = () => { try { return sessionStorage.getItem('intro') === '1' } catch { return true } }
 
@@ -17,8 +18,9 @@ export default function IntroCurtain() {
           exit={{ y: '-100%' }} transition={{ duration: 0.8, ease: [0.7, 0, 0.2, 1] }}>
           <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }} onAnimationComplete={finish}
-            className="flex h-20 w-36 items-center justify-center rounded-[50%] bg-[#C8102E] shadow-[inset_0_0_0_3px_#F4B400]">
-            <span className="text-[26px] font-bold italic text-[#FFD23F]">Täze Aý</span>
+            className="flex h-20 w-36 items-center justify-center">
+            {/* <span className="text-[26px] font-bold italic text-[#FFD23F]">Täze Aý</span> */}
+            <Logo />
           </motion.span>
         </motion.div>
       )}
